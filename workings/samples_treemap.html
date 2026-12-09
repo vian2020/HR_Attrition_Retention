@@ -1,0 +1,84 @@
+<canvas id="roleTree" height="380"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@3.1.0/dist/chartjs-chart-treemap.min.js"></script>
+<script>
+// One row per department + role. left = leavers, n = headcount, rate = left / n
+const rows = [
+  {Department:"Human Resources",       JobRole:"Human Resources",           n:52,  left:12, rate:0.231},
+  {Department:"Human Resources",       JobRole:"Manager",                   n:11,  left:0,  rate:0.000},
+  {Department:"Research & Development",JobRole:"Healthcare Representative", n:131, left:9,  rate:0.069},
+  {Department:"Research & Development",JobRole:"Laboratory Technician",     n:259, left:62, rate:0.239},
+  {Department:"Research & Development",JobRole:"Manager",                   n:54,  left:3,  rate:0.056},
+  {Department:"Research & Development",JobRole:"Manufacturing Director",    n:145, left:10, rate:0.069},
+  {Department:"Research & Development",JobRole:"Research Director",         n:80,  left:2,  rate:0.025},
+  {Department:"Research & Development",JobRole:"Research Scientist",        n:292, left:47, rate:0.161},
+  {Department:"Sales",                 JobRole:"Manager",                   n:37,  left:2,  rate:0.054},
+  {Department:"Sales",                 JobRole:"Sales Executive",           n:326, left:57, rate:0.175},
+  {Department:"Sales",                 JobRole:"Sales Representative",      n:83,  left:33, rate:0.398}
+];
+
+const AVG = 237 / 1470;                       // company attrition rate, 16.1%
+const BLUE = [90,127,180], RED = [208,54,92];
+
+// Colour from the rate: blue at 0%, red at 40% or more
+function rateColor(rate) {
+  const t = Math.min(rate / 0.40, 1);
+  return `rgb(${BLUE.map((b,i) => Math.round(b + (RED[i]-b)*t)).join(',')})`;
+}
+
+// Safely read the data row behind a rectangle (returns null for the dataset-level call)
+function rowOf(ctx) {
+  if (ctx.type !== 'data' || !ctx.raw) return null;
+  const d = ctx.raw._data;
+  return d?.children?.[0] ?? d ?? null;       // leaf = first (only) row of its group
+}
+const isLeaf = ctx => ctx.raw?.l === 1;       // level 0 = department, level 1 = role
+
+new Chart(document.getElementById('roleTree'), {
+  type: 'treemap',
+  data: {
+    datasets: [{
+      tree: rows,
+      key: 'left',                            // rectangle size = number of leavers
+      groups: ['Department', 'JobRole'],
+      spacing: 1,
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,.9)',
+      backgroundColor(ctx) {
+        const r = rowOf(ctx);
+        if (!r) return 'transparent';
+        return isLeaf(ctx) ? rateColor(r.rate) : 'rgba(100,116,139,.35)';
+      },
+      captions: {                             // department titles
+        display: true, color: '#16243a', font: {size: 12, weight: '600'},
+        formatter: ctx => ctx.raw.g
+      },
+      labels: {                               // role names inside rectangles
+        display: true, color: '#fff', overflow: 'fit', font: {size: 12, weight: '600'},
+        formatter(ctx) {
+          const r = rowOf(ctx);
+          return r ? [ctx.raw.g, `${r.left} left · ${(r.rate*100).toFixed(1)}%`] : '';
+        }
+      }
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {display: false},
+      tooltip: {
+        callbacks: {
+          title: items => items[0].raw.g,
+          label(item) {
+            const r = rowOf({type:'data', raw:item.raw});
+            if (!r) return '';
+            return [`Leavers: ${r.left} of ${r.n}`,
+                    `Attrition rate: ${(r.rate*100).toFixed(1)}% (company ${(AVG*100).toFixed(1)}%)`];
+          }
+        }
+      }
+    }
+  }
+});
+</script>

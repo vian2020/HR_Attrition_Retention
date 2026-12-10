@@ -62,7 +62,9 @@ function buildDashboard(data){
           buildWLBChart(data);
          buildGenderChart(data);       
         buildtreeChart(data);
-    // buildOTDChart(data);
+        buildWLXChart(data);
+        buildStockChart(data);
+        buildTrainChart(data);
 
 }
 
@@ -427,83 +429,7 @@ departmentChart,
 
 
 }
-// //departmentchart builder
-// let departmentChart = document.getElementById("departmentChart");
-// let departmentChart_F = null;
-// function buildDepartmentChart(data){  
-    
-//     const leftByDept = {};
-// const stayedByDept = {};
 
-//     data.forEach(emp => {
-
-//          const dept = emp.JobRole;
-
-//     if (!leftByDept[dept]) {
-
-//         leftByDept[dept] = 0;
-//         stayedByDept[dept] = 0;
-
-//     }
-
-//     if(emp.Attrition === "Yes"){
-// leftByDept[dept]++;
-//     } else {
-//         stayedByDept[dept]++;
-//     }
-
-// });
-
-// // console.log(departments);
-// // console.log(Object.keys(departments));
-// // console.log(Object.values(departments));
-//  if (departmentChart_F) {
-//     departmentChart_F.destroy();
-// }
-
-// departmentChart_F =new Chart(
-
-// departmentChart,
-
-// {
-//     type:'line',
-//     data:{
-
-//         labels:Object.keys(leftByDept),
-
-//         datasets:[{
-//             label:'Attrition',
-
-//             data:Object.values(leftByDept),
-
-//             backgroundColor:'#fd1d0d',
-//             stack: 'combined',
-//       type: 'bar'
-//         },
-//     {
-//             label:'Employees Stayed',
-
-//             data:Object.values(stayedByDept),
-
-//             backgroundColor:'#000842',
-//              stack: 'combined'
-//         }]
-//     },
-//     options: {
-//         scales: {
-//             x: {
-//                 stacked: true
-//             },
-//             y: {
-//                 stacked: true
-//             }
-//         }
-//     }
-
-// });
-
-
-// }
 
 ///////////////////rolechart builder
 let roleChart = document.getElementById("roleChart");
@@ -753,7 +679,7 @@ if(emp.Attrition==="Yes"){
 });
 
 Object.keys(attr).forEach(rating => {
-     attr[rating]=left[rating]/jobStats[rating];
+     attr[rating]=((left[rating]/(left[rating]+jobStats[rating]))*100).toFixed(1);
 });
 
 // console.log(averageSalary);
@@ -777,7 +703,7 @@ environmentChart,
 
         datasets:[
            {
-            label:'Job Satisfaction',
+            label:'Employees Remaining',
 
             data:Object.values(jobStats),
 
@@ -787,7 +713,7 @@ environmentChart,
             yAxisID: 'y',
             order: 2
         }, {
-            label:'Employee who left',
+            label:'Attrition Count',
 
             data:Object.values(left),
 
@@ -864,7 +790,334 @@ borderColor: '#ff0c0c',
 
 }
 
+///////////////////Environmentchart builder
+let trainingChart = document.getElementById("trainingChart");
+let trainingChart_F = null;
+function buildTrainChart(data){  
+    
+    
+const jobStats = {};
+// const envi = {};
+// const wlb = {};
+const left = {};
+const attr = {};
+    data.forEach(emp => {
 
+        //   const rating = emp.JobSatisfaction;
+           const rating = emp.TrainingTimesLastYear;
+
+            // const erating = emp.EnvironmentSatisfaction;
+
+            //  const wrating = emp.WorkLifeBalance;
+
+
+
+       if (!jobStats[rating]) {
+        jobStats[rating] = 0;
+       
+        left[rating] = 0;
+         attr[rating] = 0;
+
+    }
+    //    if (!envi[erating]) {
+    //     envi[erating] = 0;
+
+    // }
+    //    if (!wlb[wrating]) {
+    //     wlb[wrating] = 0;
+
+    // }
+if(emp.Attrition==="Yes"){
+    left[rating]++;    
+    // wlb[wrating]++;
+    }else{
+        jobStats[rating]++;
+    }
+    
+
+   
+    // left[rating]++;
+// if(emp.Attrition==="Yes"){
+// left[rating]++;
+// } else {jobStats[rating]++;}
+
+});
+
+Object.keys(attr).forEach(rating => {
+     attr[rating]=((left[rating]/(left[rating]+jobStats[rating]))*100).toFixed(1);
+});
+
+// console.log(averageSalary);
+// console.log(Object.keys(departments));
+
+// console.log(attr);
+// console.log(left);
+if (trainingChart_F) {
+    trainingChart_F.destroy();
+}
+
+trainingChart_F = new Chart(
+
+trainingChart,
+
+{
+    type:'bar',
+    data:{
+
+        labels:Object.keys(jobStats),
+
+        datasets:[
+           {
+            label:'Employees Remaining',
+
+            data:Object.values(jobStats),
+
+            backgroundColor:'#10c103',
+            stack:'combined',
+            // type: 'bar'
+            yAxisID: 'y',
+            order: 2
+        }, {
+            label:'Attrition Count',
+
+            data:Object.values(left),
+
+            backgroundColor:'#c10303',
+            // type: 'line',
+            stack: 'combined',
+            yAxisID: 'y',
+            order: 2
+            
+        
+        },
+         {
+            label:'Attrition Rate',
+
+            data:Object.values(attr),
+borderColor: '#ff0c0c',
+                // backgroundColor: 'red',
+                pointRadius: 5,
+                tension: 0.3,
+            backgroundColor:'#ff0c0c',
+            type: 'line',
+            yAxisID: 'y1',
+            // stack: 'combined'
+            order:1
+            
+        
+        }
+        
+     
+    //     ,
+    // {
+    //         label:'Work Life Balance',
+
+    //         data:Object.values(wlb),
+
+    //         backgroundColor:'#027a4e'
+    //     }
+    ],
+    }
+    ,
+    options: {
+        scales: {
+            x: {
+                
+                stacked: true
+            },
+            y: {
+                position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Training Times'
+                },
+                stacked: true
+            },  y1: {
+                position: 'right',
+                beginAtZero: true,
+                grid: {
+                    drawOnChartArea: false
+                },
+                title: {
+                    display: true,
+                    text: 'Attrition Rate (%)'
+                },
+                ticks: {
+                    callback: value => value + '%'
+                }
+            }
+        }
+    }
+
+});
+
+
+}
+///////////////////stockChart builder
+let stockChart = document.getElementById("stockChart");
+let stockChart_F = null;
+function buildStockChart(data){  
+    
+    
+const jobStats = {};
+// const envi = {};
+// const wlb = {};
+const left = {};
+const attr = {};
+    data.forEach(emp => {
+
+        //   const rating = emp.JobSatisfaction;
+           const rating = emp.StockOptionLevel;
+
+            // const erating = emp.EnvironmentSatisfaction;
+
+            //  const wrating = emp.WorkLifeBalance;
+
+
+
+       if (!jobStats[rating]) {
+        jobStats[rating] = 0;
+       
+        left[rating] = 0;
+         attr[rating] = 0;
+
+    }
+    //    if (!envi[erating]) {
+    //     envi[erating] = 0;
+
+    // }
+    //    if (!wlb[wrating]) {
+    //     wlb[wrating] = 0;
+
+    // }
+if(emp.Attrition==="Yes"){
+    left[rating]++;    
+    // wlb[wrating]++;
+    }else{
+        jobStats[rating]++;
+    }
+    
+
+   
+    // left[rating]++;
+// if(emp.Attrition==="Yes"){
+// left[rating]++;
+// } else {jobStats[rating]++;}
+
+});
+
+Object.keys(attr).forEach(rating => {
+     attr[rating]=((left[rating]/(left[rating]+jobStats[rating]))*100).toFixed(1);
+});
+
+// console.log(averageSalary);
+// console.log(Object.keys(departments));
+
+// console.log(attr);
+// console.log(left);
+if (stockChart_F) {
+    stockChart_F.destroy();
+}
+
+stockChart_F = new Chart(
+
+stockChart,
+
+{
+    type:'bar',
+    data:{
+
+        labels:Object.keys(jobStats),
+
+        datasets:[
+           {
+            label:'Employees Remaining',
+
+            data:Object.values(jobStats),
+
+            backgroundColor:'#10c103',
+            stack:'combined',
+            // type: 'bar'
+            yAxisID: 'y',
+            order: 2
+        }, {
+            label:'Attrition Count',
+
+            data:Object.values(left),
+
+            backgroundColor:'#c10303',
+            // type: 'line',
+            stack: 'combined',
+            yAxisID: 'y',
+            order: 2
+            
+        
+        },
+         {
+            label:'Attrition Rate',
+
+            data:Object.values(attr),
+borderColor: '#ff0c0c',
+                // backgroundColor: 'red',
+                pointRadius: 5,
+                tension: 0.3,
+            backgroundColor:'#ff0c0c',
+            type: 'line',
+            yAxisID: 'y1',
+            // stack: 'combined'
+            order:1
+            
+        
+        }
+        
+     
+    //     ,
+    // {
+    //         label:'Work Life Balance',
+
+    //         data:Object.values(wlb),
+
+    //         backgroundColor:'#027a4e'
+    //     }
+    ],
+    }
+    ,
+    options: {
+        scales: {
+            x: {
+                
+                stacked: true
+            },
+            y: {
+                position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Stock Levels'
+                },
+                stacked: true
+            },  y1: {
+                position: 'right',
+                beginAtZero: true,
+                grid: {
+                    drawOnChartArea: false
+                },
+                title: {
+                    display: true,
+                    text: 'Attrition Rate (%)'
+                },
+                ticks: {
+                    callback: value => value + '%'
+                }
+            }
+        }
+    }
+
+});
+
+
+}
 
 
 //genderchart builder
@@ -955,7 +1208,7 @@ genderChart,
 }
 
 ///////////////////worklife balancechart builder
-let wlbChart = document.getElementById("wlxChart");
+let wlbChart = document.getElementById("wlbChart");
 let wlbChart_F = null;
 function buildWLBChart(data){  
     
@@ -998,11 +1251,11 @@ if(emp.Gender==="Female")
 
 });
 
-console.log(agegroup);
+// console.log(agegroup);
 
-console.log(femalegroup);
+// console.log(femalegroup);
 
-console.log(malegroup);
+// console.log(malegroup);
 // console.log(Object.keys(genderData));
 // console.log(Object.values(femalegroup));
  if (wlbChart_F) {
@@ -1014,7 +1267,7 @@ wlbChart_F =new Chart(
 wlbChart,
 
 {
-    type:'bubble',
+    type:'bar',
     data:{
 
         labels:Object.keys(malegroup),
@@ -1024,7 +1277,7 @@ wlbChart,
 
             data:Object.values(malegroup),
             backgroundColor: [
-                '#090024'
+                '#0051cb'
             ]
         },
         {
@@ -1034,7 +1287,7 @@ wlbChart,
 
             // backgroundColor:'#fd1d0d'
             backgroundColor: [
-                '#ff0000'  // Blue for Female
+                '#c9004a'  // Blue for Female
             ]
         }
     //     ,
@@ -1052,21 +1305,186 @@ wlbChart,
         responsive: true,
     plugins: {
       legend: {
-        position: 'top'}}
-    //     scales: {
-    //         x: {
-    //             stacked: true
-    //         },
-    //         y: {
-    //             stacked: true
-    //         }
-    //     }
+        position: 'top'}},
+        scales: {
+            x: {
+                stacked: true
+            },
+            y: {
+                stacked: true
+            }
+        }
     }
 
 });
 
 
 }
+
+
+///////////////////worklife balancechart builder
+let wlxChart = document.getElementById("wlxChart");
+let wlxChart_F = null;
+function buildWLXChart(data){  
+    
+    const otyData = {};
+    const tyData = {};
+const agegroup = {};
+const femalegroup = {};
+const malegroup = {};
+const YearsSinceLastPromotion={}
+
+    data.forEach(emp => {
+const ot=emp.OverTime;
+const TotalWorkingYears=emp.TotalWorkingYears;
+        const YearsInCurrentRole=emp.YearsInCurrentRole;
+        const yrsManager=emp.YearsWithCurrManager;
+const YearsAtCompany=emp.YearsAtCompany;
+const promo=emp.YearsSinceLastPromotion;
+
+     if (!tyData[TotalWorkingYears]) {
+        tyData[TotalWorkingYears] = 0;
+        // attrgroup[age] = 1;
+
+    }
+         if (!agegroup[YearsInCurrentRole]) {
+        agegroup[YearsInCurrentRole] = 0;
+        // attrgroup[age] = 1;
+
+    }
+             if (!femalegroup[yrsManager]) {
+        femalegroup[yrsManager] = 0;
+
+    }
+         if (!malegroup[YearsAtCompany]) {
+        // femalegroup[yrsManager] = 0;
+        malegroup[YearsAtCompany] = 0;
+
+    }
+    if(!YearsSinceLastPromotion[promo]){
+        YearsSinceLastPromotion[promo]=0;
+    }
+     if(!otyData[ot]){
+        otyData[ot]=0;
+        // otnData[ot]=0;
+    }
+
+
+    if(emp.Attrition === "Yes" ){
+// attrgroup[age]++;
+agegroup[YearsInCurrentRole]++;
+ malegroup[YearsAtCompany]++;
+ YearsSinceLastPromotion[promo]++;
+   femalegroup[yrsManager]++;
+ tyData[TotalWorkingYears]++;
+if(emp.OverTime==="Yes")  {
+    otyData[ot]++;
+    }
+//     else{otnData[ot]++;
+// }
+    } 
+    // else {
+    //     agegroup[age]++;
+    // }
+    // genderData[gender]++;
+
+});
+
+// console.log(agegroup);
+
+// console.log(femalegroup);
+
+// console.log(malegroup);
+// console.log(Object.keys(genderData));
+// console.log(Object.values(femalegroup));
+ if (wlxChart_F) {
+    wlxChart_F.destroy();
+}
+
+wlxChart_F =new Chart(
+
+wlxChart,
+
+{
+    type:'bar',
+    data:{
+
+        labels:Object.keys(tyData),
+
+        datasets:[{
+            label:'YearsAtCompany',
+
+            data:Object.values(malegroup),
+            backgroundColor: [
+                '#0051cb'
+            ]
+        },
+        {
+            label:'yrsManager',
+
+            data:Object.values(femalegroup),
+
+            // backgroundColor:'#fd1d0d'
+            backgroundColor: [
+                '#9604ff'  // Blue for Female
+            ]
+        }
+        ,
+    {
+            label:'YearsInCurrentRole',
+
+            data:Object.values(agegroup),
+
+            backgroundColor:'#0aa739'
+        } ,
+    {
+            label:'YearsSinceLastPromotion',
+
+            data:Object.values(YearsSinceLastPromotion),
+
+            backgroundColor:'#fdb50d'
+        }
+         ,
+    {
+            label:'Over Time',
+
+            data:Object.values(otyData),
+
+            backgroundColor:'#d80000'
+        }
+            ,
+    {
+            label:'Total Working Years',
+
+            data:Object.values(tyData),
+
+            backgroundColor:'#063b52'
+        }
+    ]
+    }
+    ,
+    options: {
+        responsive: true,
+    plugins: {
+      legend: {
+        position: 'top'}}
+        ,scales: {
+            x: {
+                max:12
+                // stacked: true
+            }
+            // ,
+            // y: {
+            //     // stacked: true
+            // }
+        }
+    }
+
+});
+
+
+}
+
 
 ///////////////////otd balancechart builder
 let overtimeChart = document.getElementById("otdChart");

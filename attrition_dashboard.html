@@ -24,8 +24,8 @@
     <header>
         <div class="headers">
             <h1>Where is attrition, and what does it cost?</h1>
-            <p class="lead">Employee turnover is increasing recruitment costs, reducing productivity, and creating
-                knowledge loss.</p>
+            <!-- <p class="lead">Employee turnover is increasing recruitment costs, reducing productivity, and creating
+                knowledge loss.</p> -->
             <br>
             <nav id="nav" class="navbar navbar-expand-lg navbar-light bg-light"
                 style=" overflow-x: auto;  padding: 12px clamp(16px, 4vw, 48px) 10px;">
@@ -56,7 +56,31 @@
                     <div id="role"></div>
                     <canvas id="companyChart"></canvas>
                 </div>
+                <div class="c">
+                    <h3>Stayed vs left: key measures</h3>
+                    <p class="q">Mean (median) for each group.</p>
+                    <div class="sc">
+                        <table id="desc"></table>
+                    </div>
 
+                    <!-- <h3 style="margin-top:14px">Monthly income, whole workforce</h3>
+                    <p class="q">Box shows 25th–75th percentile; line is the median; whisker to the 95th.</p>
+                    <div id="box"></div> -->
+                </div>
+                <div class="c">
+                    <h3>Attrition by Gender</h3>
+                    <p class="q">Share of attrition </p>
+                    <div id="role"></div>
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div class="c">
+                    <h3>Attrition by Age</h3>
+                    <p class="q">Share of attrition of employees.</p>
+                    <div id="srole"></div>
+                    <canvas id="wlbChart"></canvas>
+                </div>
+            </div><br>
+            <div class="g g2">
                 <div class="c">
                     <h3>Lost Skilledforce in Departments</h3>
                     <p class="q">Share of employees attrition by job level.<br> Level 1(Entry Level) - Level 5(Manager
@@ -64,24 +88,13 @@
                     <div id="srole"></div>
                     <canvas id="departmentChart"></canvas>
                 </div>
-            </div><br>
-            <div class="g g2">
                 <div class="c">
                     <h3>Cost of Replacement </h3>
                     <p class="q">Average Monthly Income by job role.</p>
                     <div id="srole"></div>
                     <canvas id="roleChart"></canvas>
                 </div>
-                <div class="c">
-                    <h3>Stayed vs left: key measures</h3>
-                    <p class="q">Mean (median) for each group.</p>
-                    <div class="sc">
-                        <table id="desc"></table>
-                    </div>
-                    <!-- <h3 style="margin-top:14px">Monthly income, whole workforce</h3>
-                    <p class="q">Box shows 25th–75th percentile; line is the median; whisker to the 95th.</p>
-                    <div id="box"></div> -->
-                </div>
+
 
             </div><br>
             <div class="g g2">
@@ -97,19 +110,20 @@
             </div><br>
             <div class="g g2">
                 <div class="c">
-                    <h3>Attrition by years at company</h3>
+                    <h3>Attrition rate by years at company</h3>
                     <p class="q">Is early tenure a concern?</p>
                     <div id="ten"></div>
                     <!-- <h3 style="margin-top:14px">By job satisfaction (1 low – 4 very high)</h3> -->
                     <!-- <div id="js"></div> -->
                 </div>
                 <div class="c">
-                    <h3>Attrition by Age</h3>
-                    <p class="q">Share of attrition of employees.</p>
-                    <div id="srole"></div>
-                    <canvas id="wlxChart"></canvas>
+                    <h3>Overtime, travel and marital status</h3>
+                    <p class="q">Attrition rate within each group.</p>
+                    <div id="ot"></div>
                 </div>
+
             </div><br>
+
             <h2>Employee Satisfaction</h2><br>
             <div class="g g4">
                 <div class="c">
@@ -124,12 +138,24 @@
                     <div id="srole"></div>
                     <canvas id="environmentChart"></canvas>
                 </div>
-                <div class="c">
-                    <h3>Overtime, travel and marital status</h3>
-                    <p class="q">Attrition rate within each group.</p>
-                    <div id="ot"></div>
-                </div>
 
+
+            </div>
+            <br>
+            <h2>Company Initiatives</h2><br>
+            <div class="g g2">
+                <div class="c">
+                    <h3>Attrition Rate on Stock Level</h3>
+                    <!-- <p class="q">Share of attrition employees on each category.</p> -->
+                    <div id="srole"></div>
+                    <canvas id="stockChart"></canvas>
+                </div>
+                <div class="c">
+                    <h3>Attrition Rate on Employee Training</h3>
+                    <!-- <p class="q">Share of attrition employees on each category.</p> -->
+                    <div id="srole"></div>
+                    <canvas id="trainingChart"></canvas>
+                </div>
             </div>
         </section>
 
@@ -137,7 +163,7 @@
             <!-- <h2>What is associated with leaving?</h2><p class="lead">Correlation, employee segments and conditional probability point to the same lever: workload.</p> -->
             <h2>What is associated with leaving?</h2>
             <p class="lead">Correlation, employee segments and conditional probability point to the same lever:
-                workload.</p>
+                workload.</p><br>
             <!-- tryyyyyyyyyyyyy -->
             <div class="wrap">
                 <!-- <h1>Correlation with attrition</h1> -->
@@ -156,6 +182,11 @@
                         <div class="chips" id="chips"></div>
                     </details>
                 </div>
+                <div class="card">
+                    <h3>Correlation matrix</h3>
+                    <p class="q">Hover a cell for the exact value and sample size.</p>
+                    <div class="sc" id="mx"></div>
+                </div>
 
                 <div class="g g2">
                     <!-- <div class="c"><h3>Correlation with attrition</h3><p class="q">Attrition coded Yes = 1. Red = positive, blue = negative.</p><div class="sc" id="corr"></div></div> -->
@@ -166,27 +197,25 @@
                         </p>
                         <div id="rank"></div>
                     </div>
-
+                </div>
+                <div class="g g2">
                     <div class="c">
-                        <h3>Four employee segments</h3>
-                        <p class="q">Named after reviewing each segment’s averages.</p>
-                        <div class="sc">
-                            <table id="clus"></table>
-                        </div>
+                        <h3>Attrition due to years of experience</h3>
+                        <p class="q">Share of attrition by employees experience.</p>
+                        <div id="srole"></div>
+                        <canvas id="wlxChart"></canvas>
                     </div>
 
-                </div>
+                </div><br>
                 <div class="card">
-                    <h3>Correlation matrix</h3>
-                    <p class="q">Hover a cell for the exact value and sample size.</p>
-                    <div class="sc" id="mx"></div>
-                </div>
-                <div class="c" style="grid-column:1/-1">
-                    <h3>Probability, from classical to Bayes</h3>
-                    <p class="q">Overtime is the new evidence that updates the baseline risk.</p>
-                    <div class="g g4" id="prob"></div>
-                    <p class="note" id="bayes"></p>
-                </div>
+                    <h3>Four employee segments</h3>
+                    <p class="q">Named after reviewing each segment’s averages.</p>
+                    <div class="sc">
+                        <table id="clus"></table>
+                    </div>
+                </div><br>
+
+
             </div>
         </section>
 
@@ -194,6 +223,12 @@
             <h2>Who is at risk?</h2>
             <p class="lead">A logistic regression turns the drivers into an attrition probability for every employee.
             </p>
+            <div class="c" style="grid-column:1/-1">
+                <h3>Probability, from classical to Bayes</h3>
+                <p class="q">Overtime is the new evidence that updates the baseline risk.</p>
+                <div class="g g4" id="prob"></div>
+                <p class="note" id="bayes"></p>
+            </div><br>
             <div class="g g2">
                 <div class="c">
                     <h3>Attrition rate: job role × overtime</h3>
@@ -201,18 +236,19 @@
                         <table class="hm" id="heat"></table>
                     </div>
                 </div>
-                <div class="c">
+
+                <!-- <div class="c">
                     <h3>Odds ratios (95% interval)</h3>
                     <p class="q">Right of the line raises the odds of leaving; left lowers them.</p>
                     <div id="or"></div>
                     <p class="note" id="met"></p>
-                </div>
-                <div class="c">
+                </div> -->
+                <!-- <div class="c">
                     <h3>Predicted risk across employees</h3>
                     <p class="q" id="hq"></p>
                     <div class="hist" id="hist"></div>
                     <div class="ax" id="ax"></div>
-                </div>
+                </div> -->
                 <div class="c">
                     <h3>Score a profile</h3>
                     <div class="ctl" style="margin-top:8px">
@@ -234,7 +270,16 @@
             <h2>Which strategy has the best expected value?</h2>
             <p class="lead">Net value = avoided exits × replacement cost − programme cost. Change any assumption and the
                 ranking updates.</p>
-            <div class="g g2">
+            <br>
+             <div id="verdict" class="c">
+                    <h2 class="b">Recommendation Retention Strategy</h2>
+                    <div class="c" id="live"></div><br>
+                    <div id="rec"></div>
+
+                    <!-- <div class="c"><h3>Limitations</h3><p>The data is fictional and a single snapshot. Odds ratios show association, so the predicted effect of a programme assumes the link is causal, which this data cannot prove. The model finds about half of leavers at a 30% cut-off. Programme costs and replacement cost are management assumptions (listed on the Decision tab), not dataset values.</p></div> -->
+                </div>
+            <div class=" g g2">
+               
 
                 <div class="c">
                     <div class="ctl">
@@ -259,8 +304,10 @@
                             <div>
                                 <h3>Expected net value by strategy</h3>
                                 <div id="ev"></div>
-                                <p class="note">Effectiveness is the share of the model’s predicted risk reduction that
-                                    actually happens. High, moderate and low cases are typical +30, typical, and typical
+                                <p class="note">Effectiveness is the share of the model’s predicted risk reduction
+                                    that
+                                    actually happens. High, moderate and low cases are typical +30, typical, and
+                                    typical
                                     −25
                                     points, weighted 25%, 50%, 25%.</p>
                             </div>
@@ -281,19 +328,14 @@
                                     <table id="game"></table>
                                 </div>
                                 <p class="note">Constructed utility scores (company, competitor). Both sides gain by
-                                    improving whatever the other does, so improving the package is the equilibrium, even
+                                    improving whatever the other does, so improving the package is the equilibrium,
+                                    even
                                     though both would do better at 6, 6.</p>
                             </div>
                         </div>
-                        <div id="verdict" class="c">
-                            <h2 class="b">Recommendation Retention Strategy</h2>
-                            <div class="c" id="live"></div><br>
-                            <div class="c" id="rec"></div>
-
-                            <!-- <div class="c"><h3>Limitations</h3><p>The data is fictional and a single snapshot. Odds ratios show association, so the predicted effect of a programme assumes the link is causal, which this data cannot prove. The model finds about half of leavers at a 30% cut-off. Programme costs and replacement cost are management assumptions (listed on the Decision tab), not dataset values.</p></div> -->
-                        </div>
                     </div>
                 </div>
+
 
             </div>
 

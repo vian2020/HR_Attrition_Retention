@@ -1308,9 +1308,17 @@ wlbChart,
         position: 'top'}},
         scales: {
             x: {
+                title: {
+                    display: true,
+                    text: 'Age'
+                },
                 stacked: true
             },
             y: {
+                title: {
+                    display: true,
+                    text: 'Employee Count'
+                },
                 stacked: true
             }
         }
@@ -1470,7 +1478,19 @@ wlxChart,
         position: 'top'}}
         ,scales: {
             x: {
-                max:40
+                max:40,
+                title: {
+                    display: true,
+                    text: 'Number of Years'
+                }
+                // stacked: true
+            }, y: {
+                position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Employee Count'
+                }
                 // stacked: true
             }
             // ,

@@ -1478,7 +1478,7 @@ wlxChart,
         position: 'top'}}
         ,scales: {
             x: {
-                max:40,
+                max:12,
                 title: {
                     display: true,
                     text: 'Number of Years'

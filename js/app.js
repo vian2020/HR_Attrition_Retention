@@ -1470,7 +1470,7 @@ wlxChart,
         position: 'top'}}
         ,scales: {
             x: {
-                max:12
+                max:40
                 // stacked: true
             }
             // ,

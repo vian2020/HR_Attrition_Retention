@@ -6,13 +6,14 @@ const bars=(rows,o={})=>{const mx=o.max||Math.max(...rows.map(r=>r[1]));return r
 const tabs=()=>{const h=(location.hash||'#overview').slice(1);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==h));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+h))};
 addEventListener('hashchange',tabs);tabs();
 // overview
-const ds=$('#departmentFilter');ds.innerHTML=Object.keys(D.by).map(k=>`<option>${k}</option>`).join('');
-function ov(){const d=D.by[ds.value],lab={1:'Low',2:'Medium',3:'High',4:'Very high'};
+const ds=$('#departmentFilter2');ds.innerHTML=Object.keys(D.by).map(k=>`<option>${k}</option>`).join('');
+function ov(){const d=D.by[ds.value]//,lab={1:'Low',2:'Medium',3:'High',4:'Very high'};
 $('#kpis').innerHTML=[[pc(d.left/d.n),'Attrition rate'],[d.left,'Leavers of '+d.n+' employees'],[M(d.cost*(+$('#s1').value/100)),'Estimated yearly cost at '+$('#s1').value+'% of pay'],[d.ten+' yrs','Average tenure of leavers']].map(k=>`<div class=c><div class=k>${k[0]}<small>${k[1]}</small></div></div>`).join('');
 // $('#role').innerHTML=bars(d.role);
 $('#ot').innerHTML=bars(d.ot.map(r=>['Overtime: '+r[0],r[1],r[2]]).concat(d.tr.map(r=>[r[0].replace('_',' '),r[1],r[2]]),d.ms.map(r=>[r[0],r[1],r[2]])),{max:.5});
 $('#ten').innerHTML=bars(d.ten_b.map(r=>[r[0]+' yrs',r[1],r[2]]),{max:.4});
-$('#js').innerHTML=bars(d.js.map(r=>[lab[r[0]],r[1],r[2]]),{max:.4})};
+// $('#jss').innerHTML=bars(d.js.map(r=>[lab[r[0]],r[1],r[2]]),{max:.4})
+};
 ds.onchange=ov;
 $('#desc').innerHTML='<tr><th>Measure<th>Stayed<th>Left</tr>'+D.desc.map(r=>`<tr><td>${r[0]}<td>${r[1]} (${r[3]})<td>${r[2]} (${r[4]})</tr>`).join('');
 // const bx=D.box,bm=bx[0][4]*1.05;$('#box').innerHTML=['Stayed','Left'].map((n,i)=>{const b=bx[i],p=v=>v/bm*100;return`<div class=br style="grid-template-columns:60px 1fr 70px"><span>${n}</span><i class=bt style="position:relative;background:none;height:22px"><b style="position:absolute;left:${p(b[0])}%;width:${p(b[4]-b[0])}%;height:2px;top:10px;background:var(--mu)"></b><b style="position:absolute;left:${p(b[1])}%;width:${p(b[3]-b[1])}%;background:${i?'var(--left)':'var(--stay)'};opacity:.7"></b><b style="position:absolute;left:${p(b[2])}%;width:3px;background:var(--ink)"></b></i><span class=bv>$${b[2].toLocaleString()}</span></div>`}).join('');
@@ -29,7 +30,7 @@ const lo=Math.log(.3),hi=Math.log(8),pos=v=>(Math.log(v)-lo)/(hi-lo)*100;
 // $('#met').textContent=`Hold-out test: AUC ${D.met.auc}, accuracy ${pc(D.met.acc,0)}. At a 30% cut-off it flags leavers with ${pc(D.met.prec30,0)} precision and ${pc(D.met.rec30,0)} recall. Per unit: Income is per $1k a month. Grey dots are not clearly different from 1.`;
 // const hm=Math.max(...D.hist);$('#hq').textContent=`Red bars: the top 20% by predicted risk (${D.riskN} employees, ${pc(D.riskRate,0)} actually left).`;
 // $('#hist').innerHTML=D.hist.map((h,i)=>`<div class="${i/10>=D.cut-.05?'hi':''}" style="height:${h/hm*100}%"><span>${h}</span></div>`).join('');$('#ax').innerHTML=D.hist.map((h,i)=>`<span>${i*10}%</span>`).join('');
-$('#top').innerHTML='<tr><th>ID<th>Role<th>Risk<th>Top drivers</tr>'+D.top.map(r=>`<tr><td>${r[0]}<td>${r[1]}<td class=neg><b>${pc(r[2],0)}</b><td style="text-align:left">${r[3].join(', ')}</tr>`).join('');
+// $('#top').innerHTML='<tr><th>ID<th>Role<th>Risk<th>Top drivers</tr>'+D.top.map(r=>`<tr><td>${r[0]}<td>${r[1]}<td class=neg><b>${pc(r[2],0)}</b><td style="text-align:left">${r[3].join(', ')}</tr>`).join('');
 // profile scorer
 const ix=n=>D.cols.indexOf(n),PS={low:{OverTime:0,'Travels frequently':0,'No stock options':0,'Job satisfaction':4,'Work-life balance':3,'Env. satisfaction':4,'Years with manager':8},mid:{OverTime:0,'Travels frequently':0,'No stock options':1,'Job satisfaction':3,'Work-life balance':3,'Env. satisfaction':3,'Years with manager':4},high:{OverTime:1,'Travels frequently':1,'No stock options':1,'Job satisfaction':1,'Work-life balance':2,'Env. satisfaction':2,'Years with manager':1}},st={};
 const PF=[['OverTime',['No','Yes']],['Travels frequently',['No','Yes']],['No stock options',['Has options','None']],['Job satisfaction',[1,2,3,4]],['Work-life balance',[1,2,3,4]],['Env. satisfaction',[1,2,3,4]],['Years with manager',[0,1,2,4,8,12]]];

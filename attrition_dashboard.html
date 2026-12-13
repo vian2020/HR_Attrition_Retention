@@ -32,8 +32,8 @@
                 <div class="container-fluid">
                     <a href="#overview">Overview</a>
                     <a href="#drivers">Drivers</a>
-                    <a href="#risk">Risk</a>
-                    <a href="#decision">Decision</a>
+                    <a href="#risk">Risk & Scoring</a>
+                    <!-- <a href="#decision">Decision</a> -->
                     <!-- <a href="#verdict">Verdict</a> -->
                 </div>
             </nav>
@@ -45,9 +45,20 @@
 
             <div>
                 <div class="ctl">
-                    <div><label for="dept">Department</label><select id="departmentFilter"></select></div>
+                    <div><label for="dept">Department</label><select id="departmentFiltesr"></select></div>
                 </div><br>
                 <div class="g g4" id="kpis"></div>
+            </div><br>
+             <div class="g g2">
+
+                <div class="c">
+                    <h3>Attrition rate by Department & job role</h3>
+                    <p class="q">Share of each role that left.</p>
+                    <div id="srole"></div>
+                    <canvas id="treemaps"></canvas>
+                    <!-- <div id="treemap" style="height:600px;"></div> -->
+                </div>
+
             </div><br>
             <div class="g g2">
                 <div class="c">
@@ -67,6 +78,26 @@
                     <p class="q">Box shows 25th–75th percentile; line is the median; whisker to the 95th.</p>
                     <div id="box"></div> -->
                 </div>
+            </div><br>
+           
+            <div class="g g4">
+                <div class="c">
+                    <h3>Lost Skilledforce in Departments</h3>
+                    <p class="q">Share of employees attrition by job level.<br> Level 1(Entry Level) - Level 5(Manager
+                        /Director) </p>
+                    <div id="srole"></div>
+                    <canvas id="departmentChart"></canvas>
+                </div>
+                <div class="c">
+                    <h3>Cost of Replacement </h3>
+                    <p class="q">Attritioned Average Monthly Income by job role.</p>
+                    <div id="srole"></div>
+                    <canvas id="roleChart"></canvas>
+                </div>
+                
+            </div><br>
+           
+             <div class="g g2">
                 <div class="c">
                     <h3>Attrition by Gender</h3>
                     <p class="q">Share of attrition </p>
@@ -81,45 +112,18 @@
                 </div>
             </div><br>
             <div class="g g2">
+                
                 <div class="c">
-                    <h3>Lost Skilledforce in Departments</h3>
-                    <p class="q">Share of employees attrition by job level.<br> Level 1(Entry Level) - Level 5(Manager
-                        /Director) </p>
-                    <div id="srole"></div>
-                    <canvas id="departmentChart"></canvas>
+                    <h3>Overtime, travel and marital status</h3>
+                    <p class="q">Attrition rate within each group.</p>
+                    <div id="ot"></div>
                 </div>
-                <div class="c">
-                    <h3>Cost of Replacement </h3>
-                    <p class="q">Average Monthly Income by job role.</p>
-                    <div id="srole"></div>
-                    <canvas id="roleChart"></canvas>
-                </div>
-
-
-            </div><br>
-            <div class="g g2">
-
-                <div class="c">
-                    <h3>Attrition rate by Department & job role</h3>
-                    <p class="q">Share of each role that left.</p>
-                    <div id="srole"></div>
-                    <canvas id="treemaps"></canvas>
-                    <!-- <div id="treemap" style="height:600px;"></div> -->
-                </div>
-
-            </div><br>
-            <div class="g g2">
                 <div class="c">
                     <h3>Attrition rate by years at company</h3>
                     <p class="q">Is early tenure a concern?</p>
                     <div id="ten"></div>
                     <!-- <h3 style="margin-top:14px">By job satisfaction (1 low – 4 very high)</h3> -->
-                    <!-- <div id="js"></div> -->
-                </div>
-                <div class="c">
-                    <h3>Overtime, travel and marital status</h3>
-                    <p class="q">Attrition rate within each group.</p>
-                    <div id="ot"></div>
+                    <!-- <div id="jss"></div> -->
                 </div>
 
             </div><br>
@@ -156,14 +160,17 @@
                     <div id="srole"></div>
                     <canvas id="trainingChart"></canvas>
                 </div>
-            </div>
+
+            </div><br>
+           
+
         </section>
 
         <section id="drivers">
             <!-- <h2>What is associated with leaving?</h2><p class="lead">Correlation, employee segments and conditional probability point to the same lever: workload.</p> -->
             <h2>What is associated with leaving?</h2>
-            <p class="lead">Correlation, employee segments and conditional probability point to the same lever:
-                workload.</p><br>
+            <!-- <p class="lead">Correlation, employee segments and conditional probability point to the same lever:
+                workload.</p><br> -->
             <!-- tryyyyyyyyyyyyy -->
             <div class="wrap">
                 <!-- <h1>Correlation with attrition</h1> -->
@@ -198,12 +205,13 @@
                         <div id="rank"></div>
                     </div>
                 </div>
-                <div class="g g2">
+                 <div class="g g2">
                     <div class="c">
                         <h3>Attrition due to years of experience</h3>
                         <p class="q">Share of attrition by employees experience.</p>
                         <div id="srole"></div>
                         <canvas id="wlxChart"></canvas>
+                         <!-- <canvas id="otdChart"></canvas> -->
                     </div>
 
                 </div><br>
@@ -257,12 +265,7 @@
                     <div class="ctl" id="pf"></div>
                     <div class="k" id="pr"></div>
                 </div>
-                <div class="c" style="grid-column:1/-1">
-                    <h3>Ten highest-risk employees</h3>
-                    <div class="sc">
-                        <table id="top"></table>
-                    </div>
-                </div>
+                
             </div>
         </section>
 
@@ -271,15 +274,21 @@
             <p class="lead">Net value = avoided exits × replacement cost − programme cost. Change any assumption and the
                 ranking updates.</p>
             <br>
-             <div id="verdict" class="c">
-                    <h2 class="b">Recommendation Retention Strategy</h2>
-                    <div class="c" id="live"></div><br>
-                    <div id="rec"></div>
-
-                    <!-- <div class="c"><h3>Limitations</h3><p>The data is fictional and a single snapshot. Odds ratios show association, so the predicted effect of a programme assumes the link is causal, which this data cannot prove. The model finds about half of leavers at a 30% cut-off. Programme costs and replacement cost are management assumptions (listed on the Decision tab), not dataset values.</p></div> -->
+            <div class="c" style="grid-column:1/-1">
+                    <h3>Ten highest-risk employees</h3>
+                    <div class="sc">
+                        <table id="top"></table>
+                    </div>
                 </div>
+            <div id="verdict" class="c">
+                <h2 class="b">Recommendation Retention Strategy</h2>
+                <div class="c" id="live"></div><br>
+                <div id="rec"></div>
+
+                <!-- <div class="c"><h3>Limitations</h3><p>The data is fictional and a single snapshot. Odds ratios show association, so the predicted effect of a programme assumes the link is causal, which this data cannot prove. The model finds about half of leavers at a 30% cut-off. Programme costs and replacement cost are management assumptions (listed on the Decision tab), not dataset values.</p></div> -->
+            </div>
             <div class=" g g2">
-               
+
 
                 <div class="c">
                     <div class="ctl">
@@ -357,8 +366,8 @@
     <script
         src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/claudyog.js"></script>
-    <script src="js/claudezy.js"></script>
+    <script src="js/original.js"></script>
+    <script src="js/drivers.js"></script>
 </body>
 
 </html>

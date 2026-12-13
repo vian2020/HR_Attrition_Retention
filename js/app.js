@@ -72,7 +72,7 @@ function buildDashboard(data){
 function buildFilters(){
 
          //dropdown for department filter
-const ds = document.getElementById('departmentFilter');
+const ds = document.getElementById('departmentFiltesr');
     
    const  departments = [
         ...new Set(
@@ -92,7 +92,7 @@ const ds = document.getElementById('departmentFilter');
 
 // Filter event listener for department filter
     document
-    .getElementById('departmentFilter')
+    .getElementById('departmentFiltesr')
     .addEventListener('change', function(){
 
         const dept = this.value;
@@ -145,7 +145,7 @@ const yearlyCost  =
 
 ////Display KPIs in the dashboard////
 const selectedDept =
-    document.getElementById('departmentFilter').value ||
+    document.getElementById('departmentFiltesr').value ||
     'All Departments';
 document.getElementById('kpis').innerHTML=[
     [totalEmployees, 'Total Employees'],
@@ -249,9 +249,9 @@ companyChart,
             data:Object.values(deptchart),
             // data:ctreeData,
            backgroundColor: [
-                '#001242', // Red for attrition
-                '#003678',  // Blue for stayed
-                '#0d6efd'  // Blue for stayed
+                '#003678',
+                '#001242', 
+                '#0d6efd' 
             ]
         },
         {
@@ -260,9 +260,9 @@ companyChart,
             data:Object.values(attritionchart),
 
            backgroundColor: [
-                '#001242a7', // Red for attrition
-                '#003678a7',  // Blue for stayed
-                 '#0d6dfda7'  // Blue for stayed
+                '#003678a7', 
+                '#001242a7',                  
+                '#0d6dfda7'  
             ]
             // ,
             // stack:'Business Travel'
@@ -399,7 +399,20 @@ departmentChart,
     // plugins: [ChartDataLabels],
     options: {
          scales: {
+              x: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Job Levels'
+                }
+            },
         y: {
+            position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Employee Attrition Count'
+                },
             min: 0
         }
         // plugins: {
@@ -451,8 +464,9 @@ const averageSalary = {};
         employeeCount[role] = 0;
     }
 
+    if(emp.Attrition==="Yes"){
     totalSalary[role] += +emp.MonthlyIncome;
-    employeeCount[role]++;
+    employeeCount[role]++;}
 // if(emp.Attrition==="Yes"){
 // roleData[role] ++;}
 //  else {[role] ++;}
@@ -504,17 +518,24 @@ roleChart,
     //     }
     ],
     }
-    // ,
-    // options: {
-    //     scales: {
-    //         x: {
-    //             stacked: true
-    //         },
-    //         y: {
-    //             stacked: true
-    //         }
-    //     }
-    // }
+  ,options: {
+         scales: {
+              x: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Job Roles'
+                }
+            },
+        y: {
+            position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Average Monthly Income'
+                },
+            min: 0
+        }}}
 
 });
 
@@ -608,17 +629,26 @@ jobChart,
         }
     ],
     }
-    // ,
-    // options: {
-    //     scales: {
-    //         x: {
-    //             stacked: true
-    //         },
-    //         y: {
-    //             stacked: true
-    //         }
-    //     }
-    // }
+    ,
+    options: {
+        scales: {
+            x: {
+               beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Employee Satisfaction Levels'
+                }
+            },
+            y: {
+                position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Count of Votes'
+                }
+            }
+        }
+    }
 
 });
 
@@ -757,7 +787,11 @@ borderColor: '#ff0c0c',
     options: {
         scales: {
             x: {
-                
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Job Satisfaction levels'
+                },
                 stacked: true
             },
             y: {
@@ -765,7 +799,7 @@ borderColor: '#ff0c0c',
                 beginAtZero: true,
                 title: {
                     display: true,
-                    text: 'Job Satisfaction'
+                    text: 'Employee Count'
                 },
                 stacked: true
             },  y1: {
@@ -922,7 +956,11 @@ borderColor: '#ff0c0c',
     options: {
         scales: {
             x: {
-                
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Number of times Employees Trained'
+                },
                 stacked: true
             },
             y: {
@@ -930,7 +968,7 @@ borderColor: '#ff0c0c',
                 beginAtZero: true,
                 title: {
                     display: true,
-                    text: 'Training Times'
+                    text: 'Employee Count'
                 },
                 stacked: true
             },  y1: {
@@ -1086,7 +1124,11 @@ borderColor: '#ff0c0c',
     options: {
         scales: {
             x: {
-                
+               beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Stock Option Levels'
+                }, 
                 stacked: true
             },
             y: {
@@ -1094,7 +1136,7 @@ borderColor: '#ff0c0c',
                 beginAtZero: true,
                 title: {
                     display: true,
-                    text: 'Stock Levels'
+                    text: 'Employee Count'
                 },
                 stacked: true
             },  y1: {
@@ -1174,24 +1216,47 @@ genderChart,
             ]
         },
         {
-            label:'Attrition',
+            label:'Attrition share',
 
             data:Object.values(attrData),
 
             // backgroundColor:'#fd1d0d'
             backgroundColor: [
-              '#c9004a', '#0051cb'  // Blue for Female
+              '#c9004aa7', '#0051cba7'  // Blue for Female
             ]
         }
 
     ]
     }
     ,
+    plugins: [ChartDataLabels],
     options: {
         responsive: true,
     plugins: {
       legend: {
-        position: 'top'}}
+        position: 'top'},
+     datalabels: {
+                color: '#fff',
+                font: {
+                    weight: 'bold',
+                    size: 14
+                }
+                , 
+                formatter: (value, ctx) => {
+        const total = ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+        return ((value/total)*100).toFixed(1) + '%';
+    },
+                 formatter: (value, context) => {
+            const total = context.chart.data.datasets[0].data
+                .reduce((a, b) => a + b, 0);
+                const rate=((value/total)*100).toFixed(1) + '%';
+
+
+            return `${value} out of ${total} (${rate})`;
+        },
+                anchor: 'center',
+                align: 'center'
+            }}
     //     scales: {
     //         x: {
     //             stacked: true
@@ -1343,7 +1408,7 @@ const malegroup = {};
 const YearsSinceLastPromotion={}
 
     data.forEach(emp => {
-const ot=emp.OverTime;
+// const ot=emp.OverTime;
 const TotalWorkingYears=emp.TotalWorkingYears;
         const YearsInCurrentRole=emp.YearsInCurrentRole;
         const yrsManager=emp.YearsWithCurrManager;
@@ -1352,6 +1417,7 @@ const promo=emp.YearsSinceLastPromotion;
 
      if (!tyData[TotalWorkingYears]) {
         tyData[TotalWorkingYears] = 0;
+        // otyData[TotalWorkingYears]=0;
         // attrgroup[age] = 1;
 
     }
@@ -1367,15 +1433,16 @@ const promo=emp.YearsSinceLastPromotion;
          if (!malegroup[YearsAtCompany]) {
         // femalegroup[yrsManager] = 0;
         malegroup[YearsAtCompany] = 0;
+         otyData[YearsAtCompany]=0;
 
     }
     if(!YearsSinceLastPromotion[promo]){
         YearsSinceLastPromotion[promo]=0;
     }
-     if(!otyData[ot]){
-        otyData[ot]=0;
-        // otnData[ot]=0;
-    }
+    //  if(!otyData[ot]){
+    //     otyData[ot]=0;
+    //     // otnData[ot]=0;
+    // }
 
 
     if(emp.Attrition === "Yes" ){
@@ -1386,7 +1453,7 @@ agegroup[YearsInCurrentRole]++;
    femalegroup[yrsManager]++;
  tyData[TotalWorkingYears]++;
 if(emp.OverTime==="Yes")  {
-    otyData[ot]++;
+    otyData[YearsAtCompany]++;
     }
 //     else{otnData[ot]++;
 // }
@@ -1414,10 +1481,10 @@ wlxChart_F =new Chart(
 wlxChart,
 
 {
-    type:'bar',
+    type:'scatter',
     data:{
 
-        labels:Object.keys(tyData),
+        labels:Object.keys(malegroup),
 
         datasets:[{
             label:'YearsAtCompany',
@@ -1427,32 +1494,33 @@ wlxChart,
                 '#0051cb'
             ]
         },
-        {
-            label:'yrsManager',
+    //     {
+    //         label:'yrsManager',
 
-            data:Object.values(femalegroup),
+    //         data:Object.values(femalegroup),
 
-            // backgroundColor:'#fd1d0d'
-            backgroundColor: [
-                '#9604ff'  // Blue for Female
-            ]
-        }
-        ,
-    {
-            label:'YearsInCurrentRole',
+    //         // backgroundColor:'#fd1d0d'
+    //         backgroundColor: [
+    //             '#9604ff'  // Blue for Female
+    //         ]
+    //     }
+    //     ,
+    // {
+    //         label:'YearsInCurrentRole',
 
-            data:Object.values(agegroup),
+    //         data:Object.values(agegroup),
 
-            backgroundColor:'#0aa739'
-        } ,
-    {
-            label:'YearsSinceLastPromotion',
+    //         backgroundColor:'#0aa739'
+    //     } ,
+    // {
+    //         label:'YearsSinceLastPromotion',
 
-            data:Object.values(YearsSinceLastPromotion),
+    //         data:Object.values(YearsSinceLastPromotion),
 
-            backgroundColor:'#fdb50d'
-        }
-         ,
+    //         backgroundColor:'#fdb50d',
+            
+    //     }
+        //  ,
     {
             label:'Over Time',
 
@@ -1478,13 +1546,14 @@ wlxChart,
         position: 'top'}}
         ,scales: {
             x: {
-                max:12,
+                // max:12,
                 title: {
                     display: true,
-                    text: 'Number of Years'
+                    text: 'Years of Experience'
                 }
                 // stacked: true
             }, y: {
+                // min:1,
                 position: 'left',
                 beginAtZero: true,
                 title: {
@@ -1508,14 +1577,15 @@ wlxChart,
 
 ///////////////////otd balancechart builder
 let overtimeChart = document.getElementById("otdChart");
+const ctx = document.getElementById('otdChart');
 let overtimeChart_F = null;
-let bChart = document.getElementById("bChart");
-let bChart_F = null;
-let rChart = document.getElementById("rstatusChart");
-let rChart_F = null;
-function buildOTDChart(data){  
-    
-    const overtimeDY = {};
+// let bChart = document.getElementById("bChart");
+// let bChart_F = null;
+// let rChart = document.getElementById("rstatusChart");
+// let rChart_F = null;
+function buildOTDChart(data){
+   
+        const overtimeDY = {};
       const attrDY = {};
         const attrDN = {};
 const btravelDY = {};
@@ -1526,10 +1596,10 @@ const rstatusDN = {};
 
 
     data.forEach(emp => {
- const attri='Attrition? ' + emp.Attrition;
-        const overtime='Overtime ' + emp.OverTime;
-        const btravel='Business Travel '+emp.BusinessTravel;
-        const rstatus=emp.MaritalStatus;
+ const attri= emp.Attrition;
+        const overtime= emp.OverTime;
+        const btravel=emp.MonthlyIncome;
+        // const rstatus=emp.MaritalStatus;
 
  if (!attrDY[attri]) {
             attrDY[attri] = 0;
@@ -1565,6 +1635,48 @@ const rstatusDN = {};
 
 });
 
+    const clusterData = [
+    {
+        name: 'Early-career',
+        avgSalary: 4300,
+        attritionRate: 11,
+        employees: 280
+    },
+    {
+        name: 'Workload-sensitive',
+        avgSalary: 4650,
+        attritionRate: 34,
+        employees: 130
+    },
+    {
+        name: 'Stable mid-career',
+        avgSalary: 12850,
+        attritionRate: 9,
+        employees: 95
+    },
+    {
+        name: 'Established senior',
+        avgSalary: 15500,
+        attritionRate: 10,
+        employees: 50
+    }
+];
+
+    const maxEmployees = Math.max(...clusterData.map(c => c.employees));
+
+const datasets = clusterData.map(cluster => ({
+    label: cluster.name,
+    data: [{
+        x: cluster.avgSalary,
+        y: cluster.attritionRate,
+        r: (cluster.employees / maxEmployees) * 60
+    }]
+}));
+ 
+
+
+
+
 // console.log(overtimeDY);
 // console.log(Object.keys(genderData));
 // console.log(Object.values(femalegroup));
@@ -1572,127 +1684,302 @@ const rstatusDN = {};
     overtimeChart_F.destroy();
 }
 
-overtimeChart_F =new Chart(
-
-overtimeChart,
-
-{
-    type:'bar',
-    data:{
-
-        labels:Object.keys(overtimeDY),
-
-        datasets:[{
-            label:'Attrition Count',
-            data:Object.values(overtimeDY),
-            backgroundColor: [
-                '#ff0000'  // Blue for Female
-            ]
-            ,
-            stack:'Overtime'
-        }
-        ,{
-            label:'Employees Remaining',
-            data:Object.values(overtimeDN),
-            backgroundColor: [
-                '#090024',
-            ],
-            stack: 'Overtime'
-        }
-        
-    //     ,
-    // {
-    //         label:'Employees Stayed',
-
-    //         data:Object.values(stayedByDept),
-
-    //         backgroundColor:'#0d6efd'
-    //     }
-    ]
-    }
-    ,
-    options: { indexAxis: 'y',
-        responsive: true,
-        interaction: {
-      intersect: false,
+overtimeChart_F =new Chart(overtimeChart, {
+    type: 'bubble',
+    data: {
+        datasets: [
+            {
+                label: 'Workload-sensitive',
+                data: [{
+                    x: 4650,
+                    y: 34,
+                    r: 40
+                }],
+                backgroundColor: 'rgba(239, 83, 117, 0.7)',
+                borderColor: 'rgba(239, 83, 117, 1)',
+                borderWidth: 1
+            },
+            {
+                label: 'Early-career',
+                data: [{
+                    x: 4300,
+                    y: 11,
+                    r: 60
+                }],
+                backgroundColor: 'rgba(244, 194, 66, 0.7)',
+                borderColor: 'rgba(244, 194, 66, 1)',
+                borderWidth: 1
+            },
+            {
+                label: 'Established senior',
+                data: [{
+                    x: 15550,
+                    y: 10,
+                    r: 28
+                }],
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            },
+            {
+                label: 'Stable mid-career',
+                data: [{
+                    x: 12850,
+                    y: 9,
+                    r: 36
+                }],
+                backgroundColor: 'rgba(76, 205, 153, 0.7)',
+                borderColor: 'rgba(76, 205, 153, 1)',
+                borderWidth: 1
+            }
+        ]
     },
-    // plugins: {
-    //   legend: {
-    //     position: 'top'}},
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const point = context.raw;
+                        return [
+                            context.dataset.label,
+                            `Pay: $${point.x.toLocaleString()}`,
+                            `Attrition: ${point.y}%`
+                        ];
+                    }
+                }
+            }
+        },
         scales: {
             x: {
-                stacked: true
+                title: {
+                    display: true,
+                    text: 'Average monthly pay ($)'
+                },
+                min: 4000,
+                max: 16000
             },
             y: {
-                stacked: true
+                title: {
+                    display: true,
+                    text: 'Share who left (%)'
+                },
+                min: 0,
+                max: 35
             }
         }
-    }
+    },
+    plugins: [{
+        id: 'bubbleLabels',
+        afterDatasetsDraw(chart) {
+            const { ctx } = chart;
 
+            chart.data.datasets.forEach((dataset, i) => {
+                const meta = chart.getDatasetMeta(i);
+
+                meta.data.forEach((element) => {
+                    ctx.save();
+
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillStyle = '#4a5a78';
+                    ctx.textAlign = 'center';
+
+                    ctx.fillText(
+                        dataset.label,
+                        element.x,
+                        element.y - element.options.radius - 10
+                    );
+
+                    ctx.restore();
+                });
+            });
+        }
+    }]
 });
 
 
- if (bChart_F) {
-    bChart_F.destroy();
-}
+// //////////////////////////////
+//     const overtimeDY = {};
+//       const attrDY = {};
+//         const attrDN = {};
+// const btravelDY = {};
+// const rstatusDY = {};
+//     const overtimeDN = {};
+// const btravelDN = {};
+// const rstatusDN = {};
 
-bChart_F =new Chart(
 
-bChart,
+//     data.forEach(emp => {
+//  const attri='Attrition? ' + emp.Attrition;
+//         const overtime='Overtime ' + emp.OverTime;
+//         const btravel='Business Travel '+emp.BusinessTravel;
+//         const rstatus=emp.MaritalStatus;
 
-{
-    type:'bar',
-    data:{
+//  if (!attrDY[attri]) {
+//             attrDY[attri] = 0;
+//              attrDN[attri] = 0;
+//         } attrDY[attri]++;
 
-        labels:Object.keys(btravelDY),
+//         if (!overtimeDY[overtime]) {
+//             overtimeDY[overtime] = 0;
+//              overtimeDN[overtime] = 0;
+//         }
 
-        datasets:[{
-            label:'Attrition Count',
-            data:Object.values(btravelDY),
-            backgroundColor: [
-                '#ff0000' 
-            ],
-            stack:'Business Travel'
-        }
-        ,{
-            label:'Employees Remaining',
-            data:Object.values(btravelDN),
-            backgroundColor: [ '#090024' 
+        
+//         if (!btravelDY[btravel]) {
+//             btravelDY[btravel] = 0;
+//              btravelDN[btravel] = 0;
+//         }
+
+        
+//         if (!rstatusDY[rstatus]) {
+//             rstatusDY[rstatus] = 0;
+//             rstatusDN[rstatus] = 0;
+//         }
+
+//         if(emp.Attrition === "Yes"){
+//         overtimeDY[overtime]++;
+//          btravelDY[btravel]++;
+//           rstatusDY[rstatus]++;
+//         } else {
+//             overtimeDN[overtime]++;
+//             btravelDN[btravel]++;
+//             rstatusDN[rstatus]++;
+//         }
+
+// });
+
+// // console.log(overtimeDY);
+// // console.log(Object.keys(genderData));
+// // console.log(Object.values(femalegroup));
+//  if (overtimeChart_F) {
+//     overtimeChart_F.destroy();
+// }
+
+// overtimeChart_F =new Chart(
+
+// overtimeChart,
+
+// {
+//     type:'bar',
+//     data:{
+
+//         labels:Object.keys(overtimeDY),
+
+//         datasets:[{
+//             label:'Attrition Count',
+//             data:Object.values(overtimeDY),
+//             backgroundColor: [
+//                 '#ff0000'  // Blue for Female
+//             ]
+//             ,
+//             stack:'Overtime'
+//         }
+//         ,{
+//             label:'Employees Remaining',
+//             data:Object.values(overtimeDN),
+//             backgroundColor: [
+//                 '#090024',
+//             ],
+//             stack: 'Overtime'
+//         }
+        
+//     //     ,
+//     // {
+//     //         label:'Employees Stayed',
+
+//     //         data:Object.values(stayedByDept),
+
+//     //         backgroundColor:'#0d6efd'
+//     //     }
+//     ]
+//     }
+//     ,
+//     options: { indexAxis: 'y',
+//         responsive: true,
+//         interaction: {
+//       intersect: false,
+//     },
+//     // plugins: {
+//     //   legend: {
+//     //     position: 'top'}},
+//         scales: {
+//             x: {
+//                 stacked: true
+//             },
+//             y: {
+//                 stacked: true
+//             }
+//         }
+//     }
+
+// });
+
+
+//  if (bChart_F) {
+//     bChart_F.destroy();
+// }
+
+// bChart_F =new Chart(
+
+// bChart,
+
+// {
+//     type:'bar',
+//     data:{
+
+//         labels:Object.keys(btravelDY),
+
+//         datasets:[{
+//             label:'Attrition Count',
+//             data:Object.values(btravelDY),
+//             backgroundColor: [
+//                 '#ff0000' 
+//             ],
+//             stack:'Business Travel'
+//         }
+//         ,{
+//             label:'Employees Remaining',
+//             data:Object.values(btravelDN),
+//             backgroundColor: [ '#090024' 
                
-            ],
-            stack:'Business Travel'
-        }
+//             ],
+//             stack:'Business Travel'
+//         }
         
-    //     ,
-    // {
-    //         label:'Employees Stayed',
+//     //     ,
+//     // {
+//     //         label:'Employees Stayed',
 
-    //         data:Object.values(stayedByDept),
+//     //         data:Object.values(stayedByDept),
 
-    //         backgroundColor:'#0d6efd'
-    //     }
-    ]
-    }
-    ,
-    options: { indexAxis: 'y',
-        responsive: true,
-        interaction: {
-      intersect: false,
-    },
-    // plugins: {
-    //   legend: {
-    //     position: 'top'}},
-        scales: {
-            x: {
-                stacked: true
-            },
-            y: {
-                stacked: true
-            }
-        }
-    }
+//     //         backgroundColor:'#0d6efd'
+//     //     }
+//     ]
+//     }
+//     ,
+//     options: { indexAxis: 'y',
+//         responsive: true,
+//         interaction: {
+//       intersect: false,
+//     },
+//     // plugins: {
+//     //   legend: {
+//     //     position: 'top'}},
+//         scales: {
+//             x: {
+//                 stacked: true
+//             },
+//             y: {
+//                 stacked: true
+//             }
+//         }
+//     }
 
-});
+// });
 
 
 

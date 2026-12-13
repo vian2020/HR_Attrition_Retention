@@ -1,5 +1,5 @@
 //////////////////////////////
-
+let heets=[];
 Papa.parse("data/WA_Fn-UseC_-HR-Employee-Attrition.csv", {
 
     download: true,
@@ -7,7 +7,7 @@ Papa.parse("data/WA_Fn-UseC_-HR-Employee-Attrition.csv", {
     header: true,
  
     complete: function(results) {
-employees = results.data
+heets = results.data
             .filter(r => Object.values(r).some(v => v !== ""))
             .map(r => ({
                 ...r,
@@ -16,7 +16,7 @@ employees = results.data
             // .filter(r => r.Attrition === 1)
             ;
 // console.log(employees)  ;
-const XBM = toCSV(employees);
+const XBM = toCSV(heets);
 load(XBM,'Built-in data');
     }
 
